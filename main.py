@@ -13,7 +13,7 @@ from pathlib import Path
 # Resolve from this file's location, never from the working directory:
 # the grader runs with cwd / and the repo mounted at /bot.
 REPO_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = Path("/output")
+OUTPUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 HOROSCOPE = (
@@ -28,7 +28,6 @@ def main() -> None:
         raise SystemExit(f"horoscope is {len(line)} chars, must be 1-159")
     os.umask(0o022)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    os.chmod(OUTPUT_DIR, 0o755)
     OUTPUT_FILE.write_text(line + "\n", encoding="utf-8")
     os.chmod(OUTPUT_FILE, 0o644)
     # Verify what we wrote: readable by every user, one line, in range.
